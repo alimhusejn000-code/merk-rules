@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Sector | Контакти загону</title>
+  <link rel="icon" type="image/png" href="Alpha.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="hero hero--sales">
+    <nav class="topbar">
+      <span class="brand">Alpha Sector</span>
+      <div class="topbar__actions">
+        <a href="/" class="button button--ghost">Досьє</a>
+        <a href="zakryta-baza" class="button button--ghost">Закрита база</a>
+      </div>
+    </nav>
+
+    <div class="hero__content">
+      <p class="eyebrow">Secure Contacts / Internal Access</p>
+      <h1>Канали зв'язку загону</h1>
+      <p class="lead">Прямі контакти лідера та внутрішній сервер відкриваються тільки після авторизації.</p>
+      <div class="hero__actions" id="discordActions">
+        <a href="/login" class="button">Увійти</a>
+        <a href="/" class="button button--ghost">Назад</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel__header">
+        <p class="section-tag">Статус доступу</p>
+        <h2>Закриті контакти</h2>
+      </div>
+      <div class="auth-status" id="discordStatus">Перевіряємо доступ...</div>
+    </section>
+
+    <section class="panel panel--accent is-hidden" id="discordPanel">
+      <div class="panel__header">
+        <p class="section-tag">Дані зв'язку</p>
+        <h2>Оперативний канал</h2>
+      </div>
+      <div class="doc-grid" id="discordContent"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Закриті контакти доступні лише авторизованому складу.</p>
+  </footer>
+
+  <script>
+    const discordStatus = document.getElementById("discordStatus");
+    const discordActions = document.getElementById("discordActions");
+    const discordPanel = document.getElementById("discordPanel");
+    const discordContent = document.getElementById("discordContent");
+
+    async function bootPage() {
+      try {
+        const response = await fetch("/api/secure/discord", { credentials: "include" });
+        if (response.status === 401) {
+          discordStatus.textContent = "Контакти приховані. Спочатку треба увійти в закритий сектор.";
+          return;
+        }
+
+        if (response.status === 428) {
+          window.location.href = "/change-password";
+          return;
+        }
+
+        const data = await response.json();
+        discordContent.innerHTML = `
+          <article class="doc-card">
+            <h3>Лідер загону</h3>
+            <p>Discord: <strong>${data.leaderDiscord}</strong></p>
+            <p>Telegram: <strong>${data.leaderTelegram}</strong></p>
+          </article>
+          <article class="doc-card">
+            <h3>Внутрішній сервер</h3>
+            <p><a href="${data.inviteUrl}" target="_blank" rel="noreferrer">${data.inviteUrl}</a></p>
+          </article>
+        `;
+        discordPanel.classList.remove("is-hidden");
+        discordStatus.textContent = "Доступ підтверджено. Канали зв'язку відкрито.";
+        discordActions.innerHTML = '<a href="/api/auth/logout" class="button button--ghost">Вийти</a><a href="/zakryta-baza" class="button button--ghost">У базу</a>';
+      } catch {
+        discordStatus.textContent = "Не вдалося завантажити контакти. Спробуй ще раз.";
+      }
+    }
+
+    bootPage();
+  </script>
+</body>
+</html>

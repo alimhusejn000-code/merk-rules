@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Sector</title>
+  <meta
+    name="description"
+    content="Пам'ятка по загону «Альфа» Синдикату в STALKER RP: задачі, принципи, відносини з угрупуваннями та прайс-лист."
+  >
+  <link rel="icon" type="image/png" href="Alpha.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jura:wght@400;600;700&family=Russo+One&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header class="hero">
+    <nav class="topbar">
+      <span class="brand">Alpha Sector</span>
+      <button class="mode-toggle" id="modeToggle" type="button">Стислий режим</button>
+    </nav>
+
+    <div class="hero__content">
+      <p class="eyebrow">STALKER RP / RP-гілка загону</p>
+      <h1>Alpha Sector</h1>
+      <p class="lead">
+        Загальна інформація для всіх бійців Синдикату: базовий лор, внутрішні
+        правила, RP-структура, бойові регламенти, контакти та робочі матеріали загону.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#core" class="button">Відкрити досьє</a>
+        <a href="zakryti-materialy#phasesSection" class="button button--ghost">Фази розвитку</a>
+        <a href="#nabir" class="button button--ghost">Набір</a>
+        <a href="sales" class="button button--ghost">Продажі</a>
+        <a href="tablitsya-aktyvnosti" class="button button--ghost">Онлайн складу</a>
+        <a href="discord-zagonu" class="button button--discord">Discord загону</a>
+      </div>
+    </div>
+
+    <aside class="hero__badge">
+      <img src="Alpha.png" alt="Шеврон загону Альфа">
+      <div class="hero__motto">
+        <p>Ми працюємо тихо.</p>
+        <p>Ми працюємо точно.</p>
+        <p>Немає нічого особистого. Є лише контракт.</p>
+      </div>
+      <div class="hero__badge-meta">
+        <span>Часова рамка: 2016 рік</span>
+        <span>Статус: активний</span>
+        <span>Формат: контрактний підрозділ</span>
+        <span>Лінія: контроль і точковий вплив</span>
+      </div>
+    </aside>
+  </header>
+
+  <main>
+    <section class="panel panel--accent quick-nav">
+      <div class="panel__header">
+        <p class="section-tag">Швидка навігація</p>
+        <h2>Основні розділи</h2>
+      </div>
+
+      <div class="quick-nav__grid">
+        <a class="quick-link" href="#core">
+          <span>Профіль</span>
+          <strong>Хто така «Альфа»</strong>
+        </a>
+        <a class="quick-link" href="zakryti-materialy#phasesSection">
+          <span>Фази</span>
+          <strong>Закритий сектор</strong>
+        </a>
+        <a class="quick-link" href="#nabir">
+          <span>Набір</span>
+          <strong>Умови вступу</strong>
+        </a>
+        <a class="quick-link" href="#price">
+          <span>Торгівля</span>
+          <strong>Прайс і наявність</strong>
+        </a>
+        <a class="quick-link" href="sales">
+          <span>Продажі</span>
+          <strong>Окрема сторінка</strong>
+        </a>
+        <a class="quick-link" href="tablitsya-aktyvnosti">
+          <span>Активність</span>
+          <strong>Таблиця складу</strong>
+        </a>
+        <a class="quick-link" href="zakryta-baza">
+          <span>База</span>
+          <strong>Весь закритий доступ</strong>
+        </a>
+        <a class="quick-link" href="discord-zagonu">
+          <span>Discord</span>
+          <strong>Закритий доступ</strong>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <p class="section-tag">Базовий лор</p>
+        <h2>Що таке «Найманці»</h2>
+      </div>
+
+      <p class="hint">Поточна часова рамка сервера в грі: 2016 рік.</p>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Відкритий профіль</h3>
+          <p>
+            «Найманці» — відоме об'єднання висококваліфікованих бійців, що діє в
+            Зоні Відчуження. Їхня основна діяльність не приховується від загалу:
+            це елітна організація послуг для роботи в небезпечних умовах.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Чим займаються</h3>
+          <p>
+            Видобуток рідкісних артефактів, пошук і доставка устаткування,
+            супровід вантажів або клієнтів, охорона об'єктів та інші складні
+            завдання, де потрібні професіонали.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Головна риса</h3>
+          <p>
+            Найманців цінують за високий професіоналізм, якість послуг і
+            можливості великої міжнародної організації: зброя, обладнання,
+            екіпіровка та ресурси доступні не тільки для себе, а й на продаж.
+          </p>
+        </article>
+      </div>
+
+      <div class="rules lore-rules">
+        <article class="rule">
+          <span class="rule__index">01</span>
+          <div>
+            <h3>Темна сторона</h3>
+            <p>Іноді найманці беруть замовлення на ліквідацію цілей. Моральна сторона питання не має значення — важливі тільки умови замовлення і гроші.</p>
+          </div>
+        </article>
+
+        <article class="rule">
+          <span class="rule__index">02</span>
+          <div>
+            <h3>Політика в Зоні</h3>
+            <p>Угрупування не веде цілеспрямованих воєн і не заключає союзів, залишаючись нейтральним до всіх на території Зони, але може брати участь у боях за гідну оплату.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel panel--accent" id="core">
+      <div class="panel__header">
+        <p class="section-tag">Профіль підрозділу</p>
+        <h2>Хто такі бійці «Альфи»</h2>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h3>База</h3>
+          <p>
+            «Альфа» — один із бойових підрозділів найманців: організована
+            структура професійних оперативників, які працюють за контрактами
+            високої складності.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Перевага</h3>
+          <p>
+            Головна сила підрозділу — дисципліна, холодний розрахунок і контроль
+            інформації. Не хаос, а вміння використовувати його у своїх цілях.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Ставлення до Зони</h3>
+          <p>
+            Для «Альфи» Зона — це поле операцій, джерело ресурсів і територія,
+            де виживають лише ті, хто мислить стратегічно.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <p class="section-tag">Базова доктрина</p>
+        <h2>Як мислить «Альфа»</h2>
+      </div>
+
+      <div class="rules">
+        <article class="rule">
+          <span class="rule__index">01</span>
+          <div>
+            <h3>Не воює без вигоди</h3>
+            <p>Підрозділ не вплутується в конфлікти заради шуму, честі чи емоцій. Будь-яка дія має мати сенс, оплату або стратегічну користь.</p>
+          </div>
+        </article>
+
+        <article class="rule">
+          <span class="rule__index">02</span>
+          <div>
+            <h3>Не втручається без розрахунку</h3>
+            <p>Кожен контакт, кожне партнерство і кожна операція мають оцінюватися через ризик, користь, наслідки та контроль ситуації.</p>
+          </div>
+        </article>
+
+        <article class="rule">
+          <span class="rule__index">03</span>
+          <div>
+            <h3>Не веде безглуздих конфліктів</h3>
+            <p>«Альфа» не женеться за територією чи славою. Її головна цінність — інформація, точковий вплив і можливість змінювати баланс сил непомітно.</p>
+          </div>
+        </article>
+
+        <article class="rule">
+          <span class="rule__index">04</span>
+          <div>
+            <h3>Діє швидко, тихо і професійно</h3>
+            <p>Підрозділ прагне не показової сили, а результату. Вплив має бути точним, а присутність — відчутною навіть без відкритої війни.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <p class="section-tag">Лінія поведінки</p>
+        <h2>Як відігравати «Альфу»</h2>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Професійно</h3>
+          <p>
+            Говори коротко, без зайвого шуму. Це не бандити і не авантюристи,
+            а оперативники, які перетворили Зону на поле операцій.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Холодно</h3>
+          <p>
+            Не перегравай емоції. Упевненість, дисципліна, акуратний тиск у діалозі
+            та відчуття контролю створюють правильний образ сильніше за крик.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Гнучко</h3>
+          <p>
+            Загін не будує союзів. Він працює через контракти, вигоду і контроль
+            інформації: сьогодні допомога, завтра інша сторона платить більше.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <p class="section-tag">Відносини</p>
+        <h2>Статус щодо угрупувань</h2>
+      </div>
+
+      <div class="status-board">
+        <article class="status-card">
+          <h3>Ворожі</h3>
+          <p>—</p>
+        </article>
+        <article class="status-card">
+          <h3>Нейтральні</h3>
+          <p>Долг, Нейтрали, Найманці, Бандити, Воля, Вчені, Військові, Чисте Небо, Дігера</p>
+        </article>
+        <article class="status-card">
+          <h3>Дружні</h3>
+          <p>—</p>
+        </article>
+      </div>
+
+      <p class="hint">Базовий лор найманців також фіксує нейтралітет до Долгу, Нейтралів, Найманців, Бандитів, Волі, Вчених, Військових і Чистого Неба.</p>
+    </section>
+
+    <section class="panel panel--accent" id="nabir">
+      <div class="panel__header">
+        <p class="section-tag">Набір</p>
+        <h2>Загальна інформація для кандидатів</h2>
+      </div>
+
+      <div class="terminal-block">
+        <p>Ініціація захищеного каналу.. 3.. 2.. 1..</p>
+        <p>[Взлом захисного протоколу] — УСПІШНО</p>
+        <p>Авторизація ключа доступу: [MERK-07.DE]</p>
+        <p>З’єднання встановлено...</p>
+      </div>
+
+      <div class="doc-grid">
+        <article class="doc-card">
+          <h3>Повідомлення кандидату</h3>
+          <p>Ласкаво просимо у закритий сектор. Це спецгрупа ####. Ми працюємо тихо. Ми працюємо точно. Ми — інструмент, який ти не бачиш, але завжди відчуваєш результат.</p>
+          <p>Ми не даємо обіцянок. Ми виконуємо контракти. Ми оголошуємо мета набір в нашу фракцію. Тут немає місця для ідеології чи сентиментів. Лише завдання. Лише результат.</p>
+          <p>Головне правило: <strong>Немає нічого особистого. Є лише контракт.</strong></p>
+        </article>
+
+        <article class="doc-card">
+          <h3>Умови вступу</h3>
+          <ul class="phase-points">
+            <li>600+ годин у DayZ</li>
+            <li>досвід RP — обов'язково</li>
+            <li>17+ років, можливі виключення</li>
+            <li>знання карти та механік</li>
+            <li>базові PvP-навички</li>
+            <li>стійкий онлайн у прайм-тайм</li>
+            <li>дисципліна, терпіння та холодний розум</li>
+          </ul>
+        </article>
+
+        <article class="doc-card">
+          <h3>Що отримаєш</h3>
+          <ul class="phase-points">
+            <li>спорядження та зброю «європейського зразка»</li>
+            <li>власні завдання й свободу дій у межах сюжету</li>
+            <li>команду, де кожен прикриває іншого</li>
+            <li>контент, який створюєш ти разом з нами</li>
+          </ul>
+        </article>
+
+        <article class="doc-card">
+          <h3>Вільні місця</h3>
+          <p class="vacancy-count" id="vacancyCount">[ 2 ]</p>
+          <p>Якщо готовий заходити в RP дисципліновано, без випадкової суєти і з повагою до структури — звертайся до лідера.</p>
+        </article>
+      </div>
+
+      <div class="hero__actions">
+        <a href="https://forms.gle/U7KL7VC5nn5JFVaW8" class="button button--discord" target="_blank" rel="noreferrer">Подати заявку</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <p class="section-tag">Серверні рамки</p>
+        <h2>Організаційні обмеження</h2>
+      </div>
+
+      <p class="hint">Правила сервера: <a href="https://docs.google.com/document/d/1XtPm0ELdEbv51ItMwYOS3IauO055KRc7BiV2cQ8wn5k/edit?tab=t.0#heading=h.c50mt8t0jj5f" target="_blank" rel="noreferrer">Google Docs</a></p>
+
+      <div class="status-board">
+        <article class="status-card">
+          <h3>Місця в ГП</h3>
+          <p>Максимальна кількість місць у ГП: 10.</p>
+        </article>
+        <article class="status-card">
+          <h3>Примітка</h3>
+          <p>Структуру загону та набір варто будувати з урахуванням цього ліміту, розділяючи ядро ГП і агентурну мережу.</p>
+        </article>
+        <article class="status-card">
+          <h3>Командування</h3>
+          <p>Командування загону — це 1, 2 і 3 номери. Саме вони формують керівне ядро, приймають ключові рішення та координують роботу складу.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel panel--warning">
+      <div class="panel__header">
+        <p class="section-tag">Конспірація</p>
+        <h2>Пам'ятка безпеки для складу</h2>
+      </div>
+
+      <div class="doc-grid">
+        <article class="doc-card">
+          <h3>Публічна версія</h3>
+          <p>Детальні правила конспірації, протоколи маскування, робота з КПК і внутрішні дії при компрометації більше не показуються у відкритій частині сайту.</p>
+        </article>
+        <article class="doc-card">
+          <h3>Доступ</h3>
+          <p>Пам'ятка безпеки для складу доступна тільки після авторизації через Discord у закритому секторі.</p>
+        </article>
+      </div>
+
+      <div class="hero__actions">
+        <a href="zakryti-materialy" class="button button--discord">Відкрити закритий сектор</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <p class="section-tag">Точний текст з документів</p>
+        <h2>Правила поводження під час завдань по формі</h2>
+      </div>
+
+      <div class="doc-grid">
+        <article class="doc-card">
+          <h3>Публічна версія</h3>
+          <p>Деталізовані регламенти виходу по формі, маршрути, контроль секторів, бойові процедури і нічний режим прибрані з відкритого доступу.</p>
+        </article>
+        <article class="doc-card">
+          <h3>Доступ</h3>
+          <p>Повний документ доступний тільки для авторизованого складу в закритому секторі.</p>
+        </article>
+      </div>
+
+      <div class="hero__actions">
+        <a href="zakryti-materialy" class="button button--discord">Відкрити закритий сектор</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <p class="section-tag">Ієрархія та образ</p>
+        <h2>Ніки, боги і номери</h2>
+      </div>
+
+      <div class="doc-grid">
+        <article class="doc-card">
+          <h3>Публічна версія</h3>
+          <p>Внутрішня система номерів, підхід до імен, рольові маски та персональні моделі поведінки прибрані з відкритого доступу.</p>
+        </article>
+        <article class="doc-card">
+          <h3>Доступ</h3>
+          <p>Цей блок доступний тільки в закритому секторі після Discord-авторизації.</p>
+        </article>
+      </div>
+
+      <div class="hero__actions">
+        <a href="zakryti-materialy" class="button button--discord">Відкрити закритий сектор</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <p class="section-tag">Структура загону</p>
+        <h2>Ієрархія на 10 осіб</h2>
+      </div>
+
+      <div class="doc-grid">
+        <article class="doc-card">
+          <h3>Публічна версія</h3>
+          <p>Детальна структура номерів, розподіл командування і внутрішні зони відповідальності більше не показуються публічно.</p>
+        </article>
+        <article class="doc-card">
+          <h3>Доступ</h3>
+          <p>Повна схема структури загону відкривається тільки після входу через Discord.</p>
+        </article>
+      </div>
+
+      <div class="hero__actions">
+        <a href="zakryti-materialy" class="button button--discord">Відкрити закритий сектор</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <p class="section-tag">Спеціалізація</p>
+        <h2>Ролі всередині «Альфи»</h2>
+      </div>
+
+      <div class="role-grid">
+        <article class="role-card">
+          <h3>Медик</h3>
+          <p>Польова медицина та стабілізація поранених.</p>
+        </article>
+        <article class="role-card">
+          <h3>Помічник медика</h3>
+          <p>Евакуація та допомога під час операцій.</p>
+        </article>
+        <article class="role-card">
+          <h3>Провідник</h3>
+          <p>Навігація по Зоні та побудова безпечних маршрутів.</p>
+        </article>
+        <article class="role-card">
+          <h3>Снайпер</h3>
+          <p>Ліквідація цілей і прикриття групи.</p>
+        </article>
+        <article class="role-card">
+          <h3>Розвідник</h3>
+          <p>Розвідка позицій, пошук загроз і первинна оцінка секторів.</p>
+        </article>
+        <article class="role-card">
+          <h3>Картограф</h3>
+          <p>Оновлення карт і аналіз аномальних зон.</p>
+        </article>
+        <article class="role-card">
+          <h3>Торговець / логіст</h3>
+          <p>Ресурси, постачання, облік і підтримка контрактної діяльності.</p>
+        </article>
+        <article class="role-card">
+          <h3>Дослідник</h3>
+          <p>Артефакти, аномалії та робота з науковими контактами.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel panel--warning" id="price">
+      <div class="panel__header">
+        <p class="section-tag">Прайс лист</p>
+        <h2>Торгова витрина та актуальний каталог</h2>
+      </div>
+
+      <div class="doc-grid">
+        <article class="doc-card">
+          <h3>Що всередині</h3>
+          <p>Окрема сторінка прайсу тепер зібрана як повноцінна витрина: зброя, оптика, боєприпаси, магазини та спорядження з описами, цінами й візуальними картками.</p>
+        </article>
+        <article class="doc-card">
+          <h3>Для чого це винесено</h3>
+          <p>Головна сторінка лишається досьє та пам'яткою, а весь торговий блок відкривається окремо, щоб не перевантажувати основний документ і тримати каталог в одному місці.</p>
+        </article>
+        <article class="doc-card">
+          <h3>Що там є</h3>
+          <p>Weapons, Optics, Ammunition, Magazines, Storage &amp; Gear, а також окремий блок з умовами зв'язку та оформлення замовлення по RP.</p>
+        </article>
+      </div>
+
+      <div class="hero__actions">
+        <a href="sales" class="button">Відкрити окремий прайс лист</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__header">
+        <p class="section-tag">Зв'язок</p>
+        <h2>Контакт з лідером</h2>
+      </div>
+
+      <div class="doc-grid">
+        <article class="doc-card">
+          <h3>Discord</h3>
+          <p><strong>waldemar111</strong></p>
+        </article>
+        <article class="doc-card">
+          <h3>Telegram</h3>
+          <p><strong>prontogonis_t</strong></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="phrases">
+      <div class="panel__header">
+        <p class="section-tag">Швидкі репліки</p>
+        <h2>Фрази для живого відтворення стилю</h2>
+      </div>
+
+      <div class="quotes">
+        <button class="quote" type="button">"Говори чітко. Якщо є справа, називай умови."</button>
+        <button class="quote" type="button">"Ми не шукаємо війну. Ми шукаємо контракт."</button>
+        <button class="quote" type="button">"Спочатку інформація. Потім усе інше."</button>
+        <button class="quote" type="button">"Оплата визначає сторону. Робота визначає нас."</button>
+        <button class="quote" type="button">"Не змушуй нас витрачати ресурс дарма."</button>
+        <button class="quote" type="button">"У Зоні виживає не гучний, а корисний."</button>
+      </div>
+
+      <p class="hint">Натисни на фразу, щоб швидко скопіювати її в буфер.</p>
+    </section>
+
+    <section class="panel panel--final">
+      <div class="panel__header">
+        <p class="section-tag">Суть загону</p>
+        <h2>Коротка формула «Альфи»</h2>
+      </div>
+
+      <p class="formula">
+        Дисципліна + професіоналізм + тактичне мислення + холодний розрахунок =
+        переконливий образ оперативників, які використовують хаос Зони.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Сайт уже зібраний як RP-досьє загону «Альфа». Discord для зв'язку: <a href="https://discord.gg/cV8xkgBt" target="_blank" rel="noreferrer">discord.gg/cV8xkgBt</a>. Додатково: <a href="sales">/sales</a> і <a href="tablitsya-aktyvnosti">/tablitsya-aktyvnosti</a>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    async function loadVacancyCount() {
+      const target = document.getElementById("vacancyCount");
+      if (!target) {
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/public/vacancy");
+        const data = await response.json();
+        const value = data ? data.vacancyCount : null;
+
+        if (value !== null && value !== undefined && value !== "") {
+          target.textContent = `[ ${value} ]`;
+        }
+      } catch {
+        // Fallback value from HTML stays in place if the sheet is unavailable.
+      }
+    }
+
+    loadVacancyCount();
+  </script>
+</body>
+</html>
+
+

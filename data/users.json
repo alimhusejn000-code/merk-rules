@@ -1,0 +1,38 @@
+[
+  {
+    "id": "leader-merc",
+    "username": "leader_merc",
+    "password": "ChangeMeMercLeader!",
+    "displayName": "Лідер найманців",
+    "role": "leader_merc",
+    "status": "active",
+    "mustChangePassword": false
+  },
+  {
+    "id": "leader-bandit",
+    "username": "leader_bandit",
+    "password": "ChangeMeBanditLeader!",
+    "displayName": "Лідер братви",
+    "role": "leader_bandit",
+    "status": "active",
+    "mustChangePassword": false
+  },
+  {
+    "id": "trader-alpha",
+    "username": "trader_alpha",
+    "password": "ChangeMeTrader!",
+    "displayName": "Торговець",
+    "role": "trader",
+    "status": "active",
+    "mustChangePassword": false
+  },
+  {
+    "id": "fighter-alpha",
+    "username": "fighter_alpha",
+    "password": "ChangeMeFighter!",
+    "displayName": "Боєць складу",
+    "role": "member",
+    "status": "active",
+    "mustChangePassword": false
+  }
+]

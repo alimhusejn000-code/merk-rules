@@ -1,0 +1,22 @@
+{
+  "siteTitle": "Alpha Sector",
+  "globalAccessCode": "SECTOR-2016",
+  "roles": {
+    "member": {
+      "label": "Боєць складу",
+      "permissions": ["view_online", "view_materials", "view_contacts"]
+    },
+    "trader": {
+      "label": "Торговець",
+      "permissions": ["view_online", "view_materials", "view_contacts", "manage_prices"]
+    },
+    "leader_merc": {
+      "label": "Лідер найманців",
+      "permissions": ["view_online", "view_materials", "view_contacts", "manage_prices", "manage_roles", "manage_site", "view_admin"]
+    },
+    "leader_bandit": {
+      "label": "Лідер братви",
+      "permissions": ["view_online", "view_materials", "view_contacts", "manage_bandit_prices", "manage_bandit_section", "view_admin"]
+    }
+  }
+}

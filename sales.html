@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Sector | Торгова витрина</title>
+  <meta name="description" content="Торгова витрина Alpha Sector: зброя, оптика, боєприпаси, магазини та спорядження для контрактного вузла 2016 року.">
+  <link rel="icon" type="image/png" href="Alpha.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="sales-page" data-page="sales" data-title-suffix="Торгова витрина">
+  <div class="noise"></div>
+
+  <header class="hero hero--sales">
+    <nav class="topbar">
+      <span class="brand" data-site-brand>Alpha Sector</span>
+      <div class="topbar__actions">
+        <a href="#contacts" class="button button--ghost">Контакти</a>
+        <a href="tablitsya-aktyvnosti" class="button button--ghost">Онлайн складу</a>
+        <a href="/" class="button button--ghost">Назад до досьє</a>
+      </div>
+    </nav>
+
+    <div class="hero__content">
+      <p class="eyebrow" id="marketEyebrow">SYNDICATE MARKET</p>
+      <h1 id="marketTitle">Торгова витрина Alpha Sector</h1>
+      <p class="lead" id="marketLead">Завантажуємо актуальний каталог контрактного вузла...</p>
+
+      <div class="sales-hero__chips" id="marketChips"></div>
+
+      <div class="hero__actions">
+        <a href="#catalogRoot" class="button">Переглянути каталог</a>
+        <a href="#contacts" class="button button--discord">Як оформити замовлення</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel panel--accent sales-brief">
+      <div class="panel__header">
+        <p class="section-tag">Торгова доктрина</p>
+        <h2 id="marketStatusHeading">Актуальна наявність і ціни</h2>
+      </div>
+
+      <div class="sales-brief__grid" id="marketSummary"></div>
+    </section>
+
+    <div id="catalogRoot"></div>
+
+    <section class="panel panel--warning sales-section" id="contacts">
+      <div class="panel__header">
+        <p class="section-tag">RP-контакт</p>
+        <h2 id="contactTitle">Основний канал</h2>
+      </div>
+
+      <div class="sales-brief__grid">
+        <article class="sales-note sales-note--wide" id="contactCard"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p id="shellSalesFooter">Публічна вітрина Alpha Sector. Закритий контур і внутрішнє керування доступні лише після локальної авторизації.</p>
+  </footer>
+
+  <script src="site-shell.js"></script>
+  <script src="sales-app.js"></script>
+</body>
+</html>

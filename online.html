@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Sector | Активність складу</title>
+  <meta name="description" content="Онлайн-таблиця складу Alpha Sector. Дані підтягуються з Google Sheets після авторизації.">
+  <link rel="icon" type="image/png" href="Alpha.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="sheet-page">
+  <div class="noise"></div>
+  <header class="hero hero--sales">
+    <nav class="topbar">
+      <span class="brand">Alpha Sector</span>
+      <div class="topbar__actions">
+        <a href="/" class="button button--ghost">Досьє</a>
+        <a href="sales" class="button button--ghost">Продажі</a>
+      </div>
+    </nav>
+
+    <div class="hero__content">
+      <p class="eyebrow">Secure Gate / Live View</p>
+      <h1>Онлайн складу</h1>
+      <p class="lead">Таблиця відвідуваності й активності доступна тільки після локального входу. Після авторизації сайт підтягне актуальні дані з Google Sheets.</p>
+      <div class="hero__actions" id="authActions">
+        <a href="/login" class="button">Увійти</a>
+        <a href="/" class="button button--ghost">Назад</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel panel--accent">
+      <div class="panel__header">
+        <p class="section-tag">Жива таблиця</p>
+        <h2>Перегляд активності</h2>
+      </div>
+      <div class="auth-status" id="authStatus">Перевіряємо доступ...</div>
+      <p class="hint">Якщо зміни в Google Sheets не підтягнулись одразу, просто онови сторінку через кілька секунд.</p>
+      <div class="sheet-wrap is-hidden" id="sheetWrap">
+        <iframe class="sheet-frame" title="Таблиця активності Alpha Sector" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p id="sheetFooter">Повне досьє: <a href="/">головна</a>. Адреса сторінки: <a href="tablitsya-aktyvnosti">/tablitsya-aktyvnosti</a>.</p>
+  </footer>
+
+  <script>
+    const authStatus = document.getElementById("authStatus");
+    const authActions = document.getElementById("authActions");
+    const sheetWrap = document.getElementById("sheetWrap");
+    const sheetFrame = document.querySelector(".sheet-frame");
+    const sheetFooter = document.getElementById("sheetFooter");
+
+    async function checkSession() {
+      try {
+        const response = await fetch("/api/secure/online", { credentials: "include" });
+        if (response.status === 401) {
+          authStatus.textContent = "Сторінка закрита. Для перегляду потрібен локальний вхід.";
+          return;
+        }
+
+        if (response.status === 428) {
+          window.location.href = "/change-password";
+          return;
+        }
+
+        const data = await response.json();
+        if (data.sheetUrl) {
+          sheetFrame.src = data.sheetUrl;
+          sheetFooter.innerHTML = `Джерело даних: <a href="${data.directUrl}" target="_blank" rel="noreferrer">Google Sheets</a>. Повне досьє: <a href="/">головна</a>. Адреса сторінки: <a href="tablitsya-aktyvnosti">/tablitsya-aktyvnosti</a>.`;
+          authStatus.textContent = "Доступ підтверджено. Таблиця активності відкрита.";
+          authActions.innerHTML = '<a href="/api/auth/logout" class="button button--ghost">Вийти</a><a href="/" class="button button--ghost">Назад</a>';
+          sheetWrap.classList.remove("is-hidden");
+        }
+      } catch {
+        authStatus.textContent = "Не вдалося перевірити доступ. Спробуй оновити сторінку.";
+      }
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>

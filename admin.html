@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Sector | Admin Panel</title>
+  <meta name="description" content="Closed market and access control panel for Alpha Sector leaders and traders.">
+  <link rel="icon" type="image/png" href="Alpha.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-page" data-page="admin" data-title-suffix="Admin Panel">
+  <div class="noise"></div>
+
+  <header class="hero hero--sales">
+    <nav class="topbar">
+      <span class="brand" data-site-brand>Alpha Sector</span>
+      <div class="topbar__actions" id="adminNavActions">
+        <a href="/login" class="button">Login</a>
+        <a href="/zakryta-baza" class="button button--ghost">Closed Base</a>
+      </div>
+    </nav>
+
+    <div class="hero__content admin-hero">
+      <p class="eyebrow">Command Deck / Market Control</p>
+      <h1>Catalog Control Panel</h1>
+      <p class="lead">Leaders and traders can manage items, prices, visibility, showcase structure, user access, shell texts, and security operations without editing raw HTML files.</p>
+      <div class="admin-hero__status" id="adminHeroStatus">Checking access...</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel panel--warning" id="adminStorageNotice">
+      <div class="panel__header">
+        <p class="section-tag">Storage mode</p>
+        <h2>Current persistence state</h2>
+      </div>
+      <p class="hint" id="storageNote">Loading storage mode...</p>
+    </section>
+
+    <section class="panel panel--accent is-hidden" id="adminOverview">
+      <div class="panel__header">
+        <p class="section-tag">Access overview</p>
+        <h2>Current role and powers</h2>
+      </div>
+      <div class="doc-grid" id="adminOverviewCards"></div>
+    </section>
+
+    <section class="panel is-hidden" id="adminRoadmap">
+      <div class="panel__header">
+        <p class="section-tag">Next patch</p>
+        <h2>What is already prepared</h2>
+      </div>
+      <div class="doc-grid" id="adminRoadmapCards"></div>
+    </section>
+
+    <section class="admin-layout is-hidden" id="adminLayout">
+      <div class="panel admin-sidebar">
+        <div class="panel__header">
+          <p class="section-tag">Catalog</p>
+          <h2>Lots</h2>
+        </div>
+
+        <div class="admin-toolbar">
+          <button class="button" id="addItemButton" type="button">Add item</button>
+          <button class="button button--ghost" id="duplicateItemButton" type="button">Duplicate</button>
+        </div>
+
+        <div class="admin-list" id="itemList"></div>
+      </div>
+
+      <div class="admin-main">
+        <section class="panel">
+          <div class="panel__header">
+            <p class="section-tag">Editor</p>
+            <h2 id="editorTitle">Choose an item</h2>
+          </div>
+
+          <form class="admin-form" id="itemForm">
+            <div class="admin-form__grid">
+              <label>
+                <span>ID</span>
+                <input name="id" type="text" required>
+              </label>
+              <label>
+                <span>Section</span>
+                <select name="section" id="sectionSelect"></select>
+              </label>
+              <label>
+                <span>Title</span>
+                <input name="title" type="text" required>
+              </label>
+              <label>
+                <span>Price</span>
+                <input name="price" type="number" min="0" step="1" required>
+              </label>
+              <label class="admin-form__wide">
+                <span>Image path</span>
+                <input name="image" type="text" required>
+              </label>
+              <label class="admin-form__wide">
+                <span>Description</span>
+                <textarea name="description" rows="5" required></textarea>
+              </label>
+              <label class="admin-form__wide">
+                <span>Meta lines (one per row)</span>
+                <textarea name="meta" rows="5"></textarea>
+              </label>
+            </div>
+
+            <div class="admin-switches">
+              <label class="admin-check"><input name="featured" type="checkbox"> <span>Featured item</span></label>
+              <label class="admin-check"><input name="visible" type="checkbox" checked> <span>Visible on public page</span></label>
+            </div>
+
+            <div class="hero__actions">
+              <button class="button" type="submit">Apply local changes</button>
+              <button class="button button--ghost" id="deleteItemButton" type="button">Delete item</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel--accent">
+          <div class="panel__header">
+            <p class="section-tag">Publish</p>
+            <h2>Save current catalog state</h2>
+          </div>
+          <p class="hint">After editing, save the catalog. The panel works over the shared catalog document and is already ready for persistent database-backed mode.</p>
+          <div class="hero__actions">
+            <button class="button" id="saveCatalogButton" type="button">Save catalog</button>
+            <button class="button button--ghost" id="exportCatalogButton" type="button">Export JSON</button>
+          </div>
+          <div class="auth-status" id="adminSaveStatus">Waiting for actions.</div>
+        </section>
+
+        <section class="panel is-hidden" id="userAdminSection">
+          <div class="panel__header">
+            <p class="section-tag">Leader control</p>
+            <h2>User access management</h2>
+          </div>
+          <p class="hint" id="userAdminStatus">Loading account-control module...</p>
+
+          <div class="user-admin-layout">
+            <div class="user-admin-sidebar">
+              <div class="admin-toolbar">
+                <button class="button" id="newUserButton" type="button">New account</button>
+              </div>
+              <div class="admin-list" id="userList"></div>
+            </div>
+
+            <div class="user-admin-main">
+              <section class="panel panel--accent">
+                <div class="panel__header">
+                  <p class="section-tag">Account</p>
+                  <h2 id="userEditorTitle">Choose an account</h2>
+                </div>
+
+                <form class="admin-form" id="userForm">
+                  <div class="admin-form__grid">
+                    <label>
+                      <span>Account ID</span>
+                      <input name="id" type="text" readonly>
+                    </label>
+                    <label>
+                      <span>Username</span>
+                      <input name="username" type="text" required autocomplete="off">
+                    </label>
+                    <label>
+                      <span>Display name</span>
+                      <input name="displayName" type="text" required>
+                    </label>
+                    <label>
+                      <span>Role</span>
+                      <select name="role" id="userRoleSelect"></select>
+                    </label>
+                    <label>
+                      <span>Status</span>
+                      <select name="status">
+                        <option value="active">Active</option>
+                        <option value="disabled">Disabled</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span>New password</span>
+                      <input name="password" type="text" autocomplete="new-password" placeholder="Only fill when creating or resetting">
+                    </label>
+                  </div>
+
+                  <div class="admin-switches">
+                    <label class="admin-check"><input name="mustChangePassword" type="checkbox"> <span>Force password change on next handover</span></label>
+                  </div>
+
+                  <div class="hero__actions">
+                    <button class="button" id="saveUserButton" type="submit">Save profile</button>
+                    <button class="button button--ghost" id="setPasswordButton" type="button">Set password</button>
+                    <button class="button button--ghost" id="deleteUserButton" type="button">Delete account</button>
+                  </div>
+                </form>
+              </section>
+
+              <section class="panel">
+                <div class="panel__header">
+                  <p class="section-tag">Safety notes</p>
+                  <h2>Leader safeguards</h2>
+                </div>
+                <div class="doc-grid user-doc-grid">
+                  <article class="doc-card">
+                    <h3>Immediate role refresh</h3>
+                    <p>Protected routes now refresh the current user profile from live storage, so role changes and disabled accounts take effect without waiting for old cookie permissions.</p>
+                  </article>
+                  <article class="doc-card">
+                    <h3>Hard stops</h3>
+                    <p>The panel blocks self-deletion, blocks changing your own leader role/status here, and protects the last active mercenary leader account from accidental removal.</p>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel is-hidden" id="siteAdminSection">
+          <div class="panel__header">
+            <p class="section-tag">Shell settings</p>
+            <h2>Site texts and access code</h2>
+          </div>
+          <div class="auth-status" id="siteAdminStatus">Loading shell settings...</div>
+
+          <form class="admin-form" id="siteSettingsForm">
+            <div class="settings-grid">
+              <label>
+                <span>Site title</span>
+                <input name="siteTitle" type="text" required>
+              </label>
+              <label>
+                <span>Brand label</span>
+                <input name="brandLabel" type="text" required>
+              </label>
+              <label class="settings-grid__wide">
+                <span>Global access code</span>
+                <input name="globalAccessCode" type="text" required>
+              </label>
+
+              <label>
+                <span>Home eyebrow</span>
+                <input name="homeEyebrow" type="text">
+              </label>
+              <label>
+                <span>Home title</span>
+                <input name="homeTitle" type="text">
+              </label>
+              <label class="settings-grid__wide">
+                <span>Home lead</span>
+                <textarea name="homeLead" rows="4"></textarea>
+              </label>
+              <label class="settings-grid__wide">
+                <span>Home motto lines (one per row)</span>
+                <textarea name="homeMotto" rows="4"></textarea>
+              </label>
+              <label class="settings-grid__wide">
+                <span>Home footer HTML</span>
+                <textarea name="homeFooter" rows="4"></textarea>
+              </label>
+
+              <label>
+                <span>Login eyebrow</span>
+                <input name="loginEyebrow" type="text">
+              </label>
+              <label>
+                <span>Login title</span>
+                <input name="loginTitle" type="text">
+              </label>
+              <label class="settings-grid__wide">
+                <span>Login lead</span>
+                <textarea name="loginLead" rows="3"></textarea>
+              </label>
+
+              <label>
+                <span>Base eyebrow</span>
+                <input name="baseEyebrow" type="text">
+              </label>
+              <label>
+                <span>Base title</span>
+                <input name="baseTitle" type="text">
+              </label>
+              <label class="settings-grid__wide">
+                <span>Base lead</span>
+                <textarea name="baseLead" rows="3"></textarea>
+              </label>
+
+              <label>
+                <span>Sales eyebrow</span>
+                <input name="salesEyebrow" type="text">
+              </label>
+              <label>
+                <span>Sales title</span>
+                <input name="salesTitle" type="text">
+              </label>
+              <label class="settings-grid__wide">
+                <span>Sales lead</span>
+                <textarea name="salesLead" rows="3"></textarea>
+              </label>
+              <label class="settings-grid__wide">
+                <span>Sales footer</span>
+                <textarea name="salesFooter" rows="3"></textarea>
+              </label>
+            </div>
+
+            <div class="hero__actions">
+              <button class="button" type="submit">Save shell settings</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel is-hidden" id="logsSection">
+          <div class="panel__header">
+            <p class="section-tag">Audit trail</p>
+            <h2>Recent command activity</h2>
+          </div>
+          <div class="log-list" id="logList"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="site-shell.js"></script>
+  <script src="admin-app.js"></script>
+</body>
+</html>

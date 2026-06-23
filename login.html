@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Sector | Вхід</title>
+  <meta name="description" content="Закритий вхід до сектору Alpha Sector через логін, пароль і код доступу.">
+  <link rel="icon" type="image/png" href="Alpha.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="login" data-title-suffix="Вхід">
+  <div class="noise"></div>
+  <main class="centered-shell">
+    <section class="panel panel--accent gate-card">
+      <div class="panel__header">
+        <p class="section-tag" id="shellLoginEyebrow">Secure Login</p>
+        <h1 id="shellLoginTitle">Вхід до закритого сектору</h1>
+      </div>
+      <p class="lead" id="shellLoginLead">Для доступу до внутрішніх матеріалів уведи логін, пароль та спеціальний код доступу. Discord-авторизація більше не використовується.</p>
+
+      <form id="loginForm" class="auth-form">
+        <label>
+          <span>Ім'я користувача</span>
+          <input name="username" type="text" autocomplete="username" required>
+        </label>
+        <label>
+          <span>Пароль</span>
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <label>
+          <span>Код доступу</span>
+          <input name="accessCode" type="password" required>
+        </label>
+        <div class="hero__actions">
+          <button class="button" type="submit">Увійти</button>
+          <a href="/" class="button button--ghost">Назад</a>
+        </div>
+      </form>
+
+      <div class="auth-status" id="loginStatus">Очікуємо дані для входу.</div>
+      <p class="hint">Якщо акаунт видано тобі вперше або пароль скинули через адмінку, після входу система одразу перекине на обов'язкову зміну пароля.</p>
+    </section>
+  </main>
+
+  <script src="site-shell.js"></script>
+  <script>
+    const form = document.getElementById("loginForm");
+    const statusEl = document.getElementById("loginStatus");
+
+    async function bootExistingSession() {
+      try {
+        const response = await fetch("/api/auth/session", { credentials: "include" });
+        const data = await response.json();
+        if (!data.authenticated) {
+          return;
+        }
+
+        window.location.href = data.passwordChangeRequired ? "/change-password" : "/zakryta-baza";
+      } catch {
+        // ignore and keep manual login form
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      statusEl.textContent = "Перевіряємо доступ...";
+
+      const payload = Object.fromEntries(new FormData(form).entries());
+      try {
+        const response = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          statusEl.textContent = data.error || "Не вдалося виконати вхід.";
+          return;
+        }
+
+        if (data.passwordChangeRequired) {
+          statusEl.textContent = "Вхід підтверджено. Потрібно змінити тимчасовий пароль...";
+        } else {
+          statusEl.textContent = `Доступ підтверджено. Роль: ${data.user.roleLabel}. Переходимо далі...`;
+        }
+
+        window.location.href = data.redirectTo || "/zakryta-baza";
+      } catch {
+        statusEl.textContent = "Сталася помилка під час входу. Спробуй ще раз.";
+      }
+    });
+
+    bootExistingSession();
+  </script>
+</body>
+</html>

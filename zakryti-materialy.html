@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Sector | Закриті матеріали</title>
+  <link rel="icon" type="image/png" href="Alpha.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="hero hero--sales">
+    <nav class="topbar">
+      <span class="brand">Alpha Sector</span>
+      <div class="topbar__actions">
+        <a href="/" class="button button--ghost">Досьє</a>
+        <a href="tablitsya-aktyvnosti" class="button button--ghost">Таблиця активності</a>
+      </div>
+    </nav>
+
+    <div class="hero__content">
+      <p class="eyebrow">Closed Sector / Secure Login</p>
+      <h1>Закриті матеріали</h1>
+      <p class="lead">Фази розвитку, внутрішній устав та робочі регламенти відкриваються тільки після локальної авторизації складу.</p>
+      <div class="hero__actions" id="secureActions">
+        <a href="/login" class="button">Увійти</a>
+        <a href="/" class="button button--ghost">Назад</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel__header">
+        <p class="section-tag">Статус доступу</p>
+        <h2>Перевірка авторизації</h2>
+      </div>
+      <div class="auth-status" id="secureStatus">Перевіряємо доступ...</div>
+    </section>
+
+    <section class="panel panel--accent is-hidden" id="phasesSection">
+      <div class="panel__header">
+        <p class="section-tag">Фази розвитку</p>
+        <h2>RP-гілка на вайп</h2>
+      </div>
+      <div id="phasesContent"></div>
+    </section>
+
+    <section class="panel is-hidden" id="ustavSection">
+      <div class="panel__header">
+        <p class="section-tag">Устав</p>
+        <h2>Внутрішні правила та регламент</h2>
+      </div>
+      <div id="ustavContent"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Цей розділ працює тільки для авторизованого складу Alpha Sector.</p>
+  </footer>
+
+  <script>
+    const secureStatus = document.getElementById("secureStatus");
+    const secureActions = document.getElementById("secureActions");
+    const phasesSection = document.getElementById("phasesSection");
+    const ustavSection = document.getElementById("ustavSection");
+    const phasesContent = document.getElementById("phasesContent");
+    const ustavContent = document.getElementById("ustavContent");
+
+    async function bootSecurePage() {
+      try {
+        const response = await fetch("/api/secure/materials", { credentials: "include" });
+        if (response.status === 401) {
+          secureStatus.textContent = "Матеріали закриті. Виконай вхід, щоб відкрити фази розвитку та устав.";
+          return;
+        }
+
+        if (response.status === 428) {
+          window.location.href = "/change-password";
+          return;
+        }
+
+        const data = await response.json();
+        phasesContent.innerHTML = data.phasesHtml;
+        ustavContent.innerHTML = data.charterHtml;
+        phasesSection.classList.remove("is-hidden");
+        ustavSection.classList.remove("is-hidden");
+        secureStatus.textContent = "Доступ підтверджено. Закриті матеріали відкрито.";
+        secureActions.innerHTML = '<a href="/api/auth/logout" class="button button--ghost">Вийти</a><a href="/zakryta-baza" class="button button--ghost">У базу</a>';
+      } catch {
+        secureStatus.textContent = "Не вдалося завантажити матеріали. Спробуй оновити сторінку.";
+      }
+    }
+
+    bootSecurePage();
+  </script>
+</body>
+</html>

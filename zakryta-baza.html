@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alpha Sector | Закрита база</title>
+  <link rel="icon" type="image/png" href="Alpha.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="base" data-title-suffix="Закрита база">
+  <div class="noise"></div>
+  <header class="hero hero--sales">
+    <nav class="topbar">
+      <span class="brand" data-site-brand>Alpha Sector</span>
+      <div class="topbar__actions" id="baseActions">
+        <a href="/login" class="button">Увійти</a>
+        <a href="/" class="button button--ghost">Назад</a>
+      </div>
+    </nav>
+
+    <div class="hero__content">
+      <p class="eyebrow" id="shellBaseEyebrow">Internal Access / Secure Core</p>
+      <h1 id="shellBaseTitle">Закрита база</h1>
+      <p class="lead" id="shellBaseLead">Одна точка входу для внутрішніх матеріалів, таблиці активності, контактів і командного редагування прайсу.</p>
+      <div class="auth-status" id="baseStatus">Перевіряємо доступ...</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel panel--accent is-hidden" id="basePanel">
+      <div class="panel__header">
+        <p class="section-tag">Внутрішній контур</p>
+        <h2>Доступні розділи</h2>
+      </div>
+      <div class="quick-nav__grid" id="baseLinks"></div>
+    </section>
+
+    <section class="panel is-hidden" id="adminPanel">
+      <div class="panel__header">
+        <p class="section-tag">Command Deck</p>
+        <h2>Командні модулі</h2>
+      </div>
+      <div class="doc-grid" id="adminModules"></div>
+    </section>
+  </main>
+
+  <script src="site-shell.js"></script>
+  <script>
+    const baseStatus = document.getElementById("baseStatus");
+    const baseActions = document.getElementById("baseActions");
+    const basePanel = document.getElementById("basePanel");
+    const adminPanel = document.getElementById("adminPanel");
+    const baseLinks = document.getElementById("baseLinks");
+    const adminModules = document.getElementById("adminModules");
+
+    async function bootBase() {
+      try {
+        const sessionResponse = await fetch("/api/auth/session", { credentials: "include" });
+        const sessionData = await sessionResponse.json();
+
+        if (!sessionData.authenticated) {
+          baseStatus.textContent = "Закрита база недоступна без входу.";
+          return;
+        }
+
+        if (sessionData.passwordChangeRequired) {
+          window.location.href = "/change-password";
+          return;
+        }
+
+        const user = sessionData.user;
+        const permissions = user.permissions || [];
+        const canManageCatalog = permissions.includes("manage_prices") || permissions.includes("manage_site") || permissions.includes("manage_bandit_prices");
+        const canViewAdmin = permissions.includes("view_admin") || canManageCatalog;
+
+        const links = [
+          { href: "zakryti-materialy", label: "Матеріали", title: "Фази розвитку й устав" },
+          { href: "tablitsya-aktyvnosti", label: "Активність", title: "Онлайн складу" },
+          { href: "discord-zagonu", label: "Контакти", title: "Закриті канали зв'язку" },
+          { href: "sales", label: "Прайс", title: "Публічна торгова сторінка" }
+        ];
+
+        if (canManageCatalog) {
+          links.unshift({ href: "admin", label: "Панель", title: "Керування каталогом" });
+        }
+
+        baseLinks.innerHTML = links.map((item) => `
+          <a class="quick-link" href="${item.href}">
+            <span>${item.label}</span>
+            <strong>${item.title}</strong>
+          </a>
+        `).join("");
+
+        basePanel.classList.remove("is-hidden");
+        baseStatus.textContent = `Доступ підтверджено. Поточна роль: ${user.roleLabel}.`;
+        baseActions.innerHTML = '<a href="/api/auth/logout" class="button button--ghost">Вийти</a><a href="/" class="button button--ghost">На головну</a>';
+
+        if (canViewAdmin) {
+          const cards = [
+            { title: "Редактор каталогу", text: "Повне керування лотами, цінами, видимістю та структурою публічної витрини.", link: "/admin" }
+          ];
+
+          if (permissions.includes("manage_site")) {
+            cards.push({ title: "Системне керування", text: "У панелі вже доступні керування ролями, зміна паролів, тексти оболонки сайту та журнал дій.", link: "/admin" });
+          }
+
+          adminModules.innerHTML = cards.map((card) => `
+            <article class="doc-card">
+              <h3>${card.title}</h3>
+              <p>${card.text}</p>
+              <p><a href="${card.link}">Відкрити модуль</a></p>
+            </article>
+          `).join("");
+          adminPanel.classList.remove("is-hidden");
+        }
+      } catch {
+        baseStatus.textContent = "Не вдалося завантажити закриту базу. Спробуй ще раз.";
+      }
+    }
+
+    bootBase();
+  </script>
+</body>
+</html>
